@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>inscription 3.0</title>
+    <link rel="stylesheet" href="inscription.css">
+    <link rel="stylesheet" href="./assets/fontawesome-free-7.1.0-web/css/all.min.css">
+</head>
+<body>
+    <section class="section1_login" id="login">
+        <div class="login">
+            <div class="login2 logIn" id="logIn">
+                <h1>Se connecter</h1>
+                <form action="/Connexion0" method="post" enctype="application/json">
+                    <div class="input">
+                        <span class="icon">
+                            <i class="fa fa-envelope"></i>
+                        </span>
+                        <input type="email" id="username" name="Email" required>
+                        <label for="Email">Email</label>
+                    </div>
+                    <div class="input">
+                        <span class="icon">
+                            <i id="toggle" class="fa fa-lock" onclick="togglePasswordVisibility('password','toggle')"></i>
+                        </span>
+                        <input type="password" id="password" name="Mot_de_passe" required>
+                        <label for="Mot_de_passe">mot de passe</label>
+                     </div>    
+                    <button type="submit" class="btn1"><p>Se connecter</p></button>
+                    <div class="login-register">
+                        <p>Pas de compte ?<button type="button" class="btnInscri btnChange" onclick="moveToSingIn(); disappear(); ">S'inscrire</button></p>
+                    </div>
+                </form>
+            </div>
+            <div class="titre">
+            </div>
+            <div class="login2 signIn" id="signIn">
+                <h1 id = "illu">S'inscrire</h1>
+                <form action="/inscription" method="post" enctype="application/json">
+                    <div class="input">
+                        <span class="icon">
+                            <i class="fa fa-user"></i>
+                        </span>
+                        <input type="text" id="username" name="Nom" required>
+                        <label for="Nom">Utilisateur</label>
+                    </div>
+                    <div class="input">
+                        <span class="icon">
+                            <i class="fa fa-envelope"></i>
+                        </span>
+                        <input type="email" id="email" name="Email" required>
+                        <label for="Email">Email</label>
+                    </div>
+                    <div class="input">
+                        <span class="icon">
+                            <i id="toggle1" class="fa fa-lock" onclick="togglePasswordVisibility('password1','toggle1')"></i>
+                        </span>
+                        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="password1" name="Mot_de_passe" required>
+                        <label for="Mot_de_passe">Code Pin</label>
+                     </div>  
+                    <button type="submit" class="btn1"><p>Se connecter</p></button>
+
+                    <div class="login-register register2">
+                        <p>utilisateur ?<button type="button" class="btnLog btnChange" onclick="moveToSingIn(); appear();">Se connecter</button></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+<!------------------------------------------------------------------------------------------------------------>
+<!--                               pop_up Email                                                             -->
+<!------------------------------------------------------------------------------------------------------------>
+
+        <div id="maModale" class="modale">
+            <div class="modale-contenu">
+                <span class="fermer">&times;</span>
+                
+                <i class="fas fa-leaf eco-icon"></i>
+                <h2>Erreur !</h2>
+                
+                <p>Cet <strong>Email</strong> est déjà utilisé.</p>
+                <p>Veuillez en choisir un autre.</p>
+                
+                <button class="btn-eco" id="btnOK">OK</button>
+            </div>
+        </div>
+
+        
+<!------------------------------------------------------------------------------------------------------------>
+<!--                               pop_up Confiramtions                                                             -->
+<!------------------------------------------------------------------------------------------------------------>
+
+        <div id="Confirmation" class="modale">
+            <div class="modale-contenu">
+                
+                <i class="fas fa-leaf eco-icon"></i>
+                <h2><strong>Confirmation</strong></h2>
+                
+                <form action="/Confirmation" method="post" enctype="application/json">
+                    <div class="input">
+                        <span class="icon">
+                            <i id="toggle2" class="fa fa-lock" onclick="togglePasswordVisibility('password2','toggle2')"></i>
+                        </span>
+                        <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" id="password2" name="Mot_de_passe_Confirmation" required>
+                        <label for="Mot_de_passe_Confirmaton">mot de passe</label>
+                    </div>   
+                <button type="submit" class="btn-eco">Confirmer</button>                  
+                </form>                
+            </div>
+        </div>
+
+<!------------------------------------------------------------------------------------------------------------>
+<!--                               pop_up Mot de passe                                                            -->
+<!------------------------------------------------------------------------------------------------------------>
+
+        <div id="MdpModale" class="modale">
+            <div class="modale-contenu">
+                <i class="fas fa-leaf eco-icon"></i>
+                <h2>Erreur !</h2>
+                
+                <p>Cet <strong>Mot de passe</strong> est incorrect.</p>
+                <p>Veuillez réessayer.</p>                
+            </div>
+        </div>
+    <script src="inscription.js"></script>
+</body>
+</html>

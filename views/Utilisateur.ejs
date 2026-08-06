@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>table de bord</title>
+    <link rel="stylesheet" href="Utilisateur.css">
+    <link rel="stylesheet" href="./assets/fontawesome-free-7.1.0-web/css/all.min.css">
+    <script src="chart.umd.js"></script>
+</head>
+<body>
+    <aside class="sidebar">
+        <div class="titre">
+            <div class="logo">
+                <i class="fa fa-leaf"></i>
+                <h1 class="none">Carbonia</h1>
+            </div>
+            <div class="liste">
+                <ul> <p class="none">NAVIGATIONS</p>
+                    <li data-target="Tableau-de-bord "><i class="fa fa-chart-line" ></i><p class="none">Tableau de bord</p></li>
+                    <li data-target="Calculo-carbone"><i class="fa fa-calculator" ></i><p class="none">CalculoCarbone</p></li>
+                    <li data-target="inventaire"><i class="fa fa-lightbulb" ></i><p class="none">Inventaire</p></li>
+                    <li data-target="formations"><i class="fa fa-book-open" ></i><p class="none">Formations</p></li>
+                    <li data-target="Programmes"><i class="fa fa-seedling" ></i><p class="none">Programmes</p></li>
+                    <li onclick="up()"><i class="fas fa-sign-out-alt"></i><p class="none">Déconnexion</p></li>
+                </ul>
+            </div>
+        </div>
+        <div class="user">
+            <p class="none">compte</p>
+            <div class="user-name">
+                <i class="fa fa-circle-user"></i>
+                <h4 class="none"><%= Creations.Nom %></h4>
+            </div>
+        </div>
+    </aside>
+    <main class="container">
+        <div class="dashboardTitle">
+            <h1 style>Dashboard</h1>
+            <i class="fa fa-leaf"></i>
+        </div>
+        <section class="dashboard page contenu-section cache" id="Tableau-de-bord">
+            <div class="emission-day">
+                <div class="empreintePersonnel émission">
+                    <div class="data-emission">
+                        <p>émission personnel</p>
+                    <%if  (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0) {%>
+                        <h1><%= Utilisateurs[Utilisateurs.length-1].Calcules %> <span class="response-calcul">kg CO₂e / jour</span></h1>
+                    <%}else { %>
+                        <h1>0 <span class="response-calcul">kg CO₂e / jour</span></h1>
+                    <%} %>
+                    </div> 
+                    <i class=" fa fa-person" style="color: brown;"></i>
+                </div>
+                <div class="empreinteMoyenne émission">
+                    <div class="data-emission">
+                        <p>émission d'un adulte</p>
+                        <h1>25 <span class="unit">kg CO₂e / jour</span></h1>
+                    </div>
+                    <i class="fa fa-arrow-up" style="color:rgb(0, 204, 255)"></i>
+                </div>
+                <div class="empreinteMondiale émission">
+                    <div class="data-emission">
+                        <p>émission Mondial</p>
+                        <h1>11.4<span class="unit"> T CO₂e / jour</span></h1>
+                    </div>
+                    <i class="fa fa-earth" style="color: green;"></i>
+                </div>
+            </div>
+            <div class="emission-data">
+                <div class="chart-card data">
+                    <p class="emission-data-titre">diagramme d'émission</p>
+                    <div class="chart-card">
+                        <canvas id="monGraphique" style="min-height: 200px;"></canvas>
+                    </div>
+                </div>
+    
+                <div class="data_over data">
+                    <p class="emission-data-titre">Pourcentage d'émission</p>
+                    <div class="pourcentage">
+                        <h5> <i class="fa fa-car "></i><p class="none"></h5>
+                        <span class="bar">
+                            <% if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0) { %>
+                                <span style="width: <%= Utilisateurs[Utilisateurs.length-1].Transport %>% " class="progress-bar high"></span>
+                            <% } else{ %>
+                                <span style="width:0% " class="progress-bar high"></span>
+                            <% } %>
+                            </span>
+                    <% if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0){  %>
+                        <p><%= Utilisateurs[Utilisateurs.length-1].Transport %></p>
+                    <%}else {%>
+                        <p>0</p>
+                    <% }; %>
+                    </div>
+                    <div class="pourcentage">
+                        <h5> <i class="fa fa-home "></i></h5>
+                        <span class="bar">
+                            <% if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0) { %>
+                                <span style="width: <%= Utilisateurs[Utilisateurs.length-1].Logement %>% " class="progress-bar medium"></span>
+                            <% } else{ %>
+                                <span style="width:0% " class="progress-bar medium"></span>
+                            <% } %>                        </span>
+                    <% if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0){  %>
+                        <p><%= Utilisateurs[Utilisateurs.length-1].Logement %></p>
+                    <%}else {%>
+                        <p>0</p>
+                    <% }; %>
+                    </div>
+                    <div class="pourcentage">
+                        <h5> <i class="fa fa-utensils "></i></h5>
+                        <span class="bar">
+                            <% if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0) { %>
+                                <span style="width: <%= Utilisateurs[Utilisateurs.length-1].Alimentation %>% " class="progress-bar medium2"></span>
+                            <% } else{ %>
+                                <span style="width:0% " class="progress-bar medium2"></span>
+                            <% } %>                        </span>
+                    <%if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0){  %>
+                        <p><%= Utilisateurs[Utilisateurs.length-1].Alimentation %></p>
+                    <%}else {%>
+                        <p>0</p>
+                    <% }; %>
+                        
+                    </div>
+                    <div class="pourcentage">
+                        <h5> <i class="fa fa-cart-shopping"></i></h5>
+                        <span class="bar">
+                            <% if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0) { %>
+                                <span style="width: <%= Utilisateurs[Utilisateurs.length-1].Achat %>% " class="progress-bar low"></span>
+                            <% } else{ %>
+                                <span style="width:0% " class="progress-bar low"></span>
+                            <% } %>                        </span>
+                    <%if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0){  %>
+                        <p><%= Utilisateurs[Utilisateurs.length-1].Achat %></p>
+                    <%}else {%>
+                        <p>0</p>
+                    <% }; %>
+                    </div>
+                </div>
+            </div>
+            <div class="emission-reduce">
+                <div class="reduce-card">
+                <% let T=0; %>
+                <% let L=0; %>
+                <% let As=0; %>
+                <% let Al=0;%>
+            <% if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0) {  %>        
+                <% const T=Number(Utilisateurs[Utilisateurs.length-1].Transport); %>
+                <% const L=Number(Utilisateurs[Utilisateurs.length-1].Logement); %>
+                <% const As=Number(Utilisateurs[Utilisateurs.length-1].Achat); %>
+                <% const Al=Number(Utilisateurs[Utilisateurs.length-1].Alimentation) ;%>
+                <% if (T>L && T>As && T>Al) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des vehicules</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% } else if (L>T && L>As && L>Al) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= L %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= L %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant du Logement</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% } else if (As>L && As>T && As>Al) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= As %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= As %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Achats et Services</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% } else if (Al>L && Al>As && Al>T) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= Al %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= Al %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Alimentations</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% } else if (T===L && T===L && T===As) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Transport, Logement, Alimentation et Achat</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (T===Al && T===L) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Transport, alimentations, et Logement</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (T===Al && T===As) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Transport, alimentation et Achat</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (T===L && T===As) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Transport, Logement et Achat</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (T===L) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Transport et Logement</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (T===Al) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Transport et les alimentation</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (T===As) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= T %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Transport et Achat</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (L===Al) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= L %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= L %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Logement et des alimentation</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (L===As) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= L %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= L %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Logements et Achats</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% }else if (Al===As) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1><%= Al %></h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1><%= Al %></h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <h4>Pensez à reduisez votre consommation venant des Alimentations et Achats</h4>
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>
+                </div>                    
+                <% } %>
+            <%} %>
+                <%if (Utilisateurs.length === 0) { %>
+                    <div class="reduce-circle">
+                        <div class="circle high-circle">
+                            <span class="circle1 span-circle">
+                                <h1>0</h1>
+                            </span>
+                        </div>
+                        
+                        <div class="circle low-circle">
+                            <span class="cirecle2 span-circle">
+                                <h1>0</h1>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="reduce-suggest">
+                        <!-- <h4>Pensez à reduisez votre consommation venant des Alimentations</h4> -->
+                        <p>Reduisons nos émissions de carbone</p>
+                    </div>                    
+                <% } %>
+                <div class="carbone-entreprise">
+                    <div class="Entreprise_calcul">
+                        <h5>Calculer l'empreinte carbone</h5>
+                        <h1>Entreprise</h1>
+                        <h4>bientot disponible</h4>
+                    </div>
+                    <h1>50 €.</h1>
+                </div>
+            </div>
+        </section>
+        <section class="calculatrice contenu-section cache" id="Calculo-carbone">
+
+            <div class="box-calculer">
+                <h1>calculer votre empreinte carbone</h1>
+                <form class="grid" action="/Calcule" method="post" enctype="application/json">
+                    <div class="card">
+                        <label for="Logement">🏠 Logement (Taille m²)</label>
+                        <input name="Logement" type="number" id="housing" placeholder="Ex: 50" oninput="calculate()">
+                    </div>
+
+                    <div class="card">
+                        <label for="Alimentation" >🍎 Alimentation</label>
+                        <select name="Alimentation" id="food" onchange="calculate()">
+                            <option value="1.5">Omnivore (Beaucoup de viande)</option>
+                            <option value="1.0">Omnivore (Équilibré)</option>
+                            <option value="0.7">Végétarien</option>
+                            <option value="0.5">Végétalien (Vegan)</option>
+                        </select>
+                    </div>
+
+                    <div class="card">
+                        <label for="Transport" >🚗 Transport (km/jour)</label>
+                        <input name="Transport" type="number" id="transport" placeholder="Ex: 20" oninput="calculate()">
+                    </div>
+
+                    <div class="card">
+                        <label for="Achats">🛍️ Achats & Services (€/jour)</label>
+                        <input name="Achats" type="number" id="shopping" placeholder="Ex: 15" oninput="calculate()">
+                    </div>
+                    <input type="submit" placeholder="soumettre" onclick="calculate()">
+                </form>
+
+                <div class="result-section">
+                    <p>Votre émission quotidienne estimée :</p>
+                    <div id="total-score">0.00</div>
+                    <p class="unit">kg CO₂e / jour</p>
+                    <p class="info-text" id="feedback">Entrez vos données pour voir l'analyse.</p>
+                </div>
+            </div>
+
+        </section>
+        <section class="inventaire contenu-section cache" id="inventaire">
+            <div class="containerPdf">
+                <h1>Telechargez nos guides</h1>
+                <div class="file-list">
+                    <a href="./assets/FR-guide-pratique-reduction-carbone.pdf" download="Guide-reduction.pdf" class="file-item">
+                        <div class="file-icon">⤓</div>
+                        <div class="file-info">
+                            <span class="file-name">Guide-reduction de carbone</span>
+                            <span class="file-meta">PDF • </span>
+                        </div>
+                        <div class="download-arrow">→</div>
+                    </a>
+
+                    <a href="./assets/bilan-carbone-v8-guide-methodologique-final.pdf" download="bilan Guide-methodologique" class="file-item">
+                        <div class="file-icon">🌱</div>
+                        <div class="file-info">
+                            <span class="file-name">bilan Guide-methodologique</span>
+                            <span class="file-meta">PDF • </span>
+                        </div>
+                        <div class="download-arrow">→</div>
+                    </a>
+
+                    <a href="./assets/Webinaire_ARTBxCarbone_farmers.pdf" download = "levier d'amelioration" class="file-item">
+                        <div class="file-icon">⚙️</div>
+                        <div class="file-info">
+                            <span class="file-name">levier d'amelioration</span>
+                            <span class="file-meta">PDF • </span>
+                        </div>
+                        <div class="download-arrow">→</div>
+                    </a>
+                    <a href="./assets/PCQP_2018-06-27_article GES.pdf" download="Ameliorer-votre carbone" class="file-item">
+                        <div class="file-icon">⚙️</div>
+                        <div class="file-info">
+                            <span class="file-name">Ameliorer votre carbone</span>
+                            <span class="file-meta">PDF • </span>
+                        </div>
+                        <div class="download-arrow">→</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="formation contenu-section cache" id="formations">
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video id="video">
+                        <source src="./assets/Video (1).mp4" type="video/mp4">
+                    </video>
+                    <div class="play-btn" id="playBtn"> <i class="fa fa-play"></i></div>
+                </div>
+                <div class="video-info">
+                    <p>Circus MAXIMUS</p>
+                    <a href="./assets/Video (1).mp4" download="The Weeknd Circus" class="download-video">
+                        <i class="fa fa-download"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video id="video">
+                        <source src="./assets/Video (3).mp4" type="video/mp4">
+                    </video>
+                    <div class="play-btn" id="playBtn"> <i class="fa fa-play"></i></div>
+                </div>
+                <div class="video-info">
+                    <p>Circus MAXIMUS</p>
+                    <a href="./assets/Video (3).mp4" download="The Weeknd Circus" class="download-video">
+                        <i class="fa fa-download"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video id="video">
+                        <source src="./assets/Video (7).mp4" type="video/mp4">
+                    </video>
+                    <div class="play-btn" id="playBtn"> <i class="fa fa-play"></i></div>
+                </div>
+                <div class="video-info">
+                    <p>Circus MAXIMUS</p>
+                    <a href="./assets/Video (7).mp4" download="The Weeknd Circus" class="download-video">
+                        <i class="fa fa-download"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video id="video">
+                        <source src="./assets/Video (5).mp4" type="video/mp4">
+                    </video>
+                    <div class="play-btn" id="playBtn"> <i class="fa fa-play"></i></div>
+                </div>
+                <div class="video-info">
+                    <p>Circus MAXIMUS</p>
+                    <a href="./assets/Video (5).mp4" download="The Weeknd Circus" class="download-video">
+                        <i class="fa fa-download"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="video-container">
+                <div class="video-wrapper">
+                    <video id="video">
+                        <source src="./assets/Video (6).mp4" type="video/mp4">
+                    </video>
+                    <div class="play-btn" id="playBtn"> <i class="fa fa-play"></i></div>
+                </div>
+                <div class="video-info">
+                    <p>Circus MAXIMUS</p>
+                    <a href="./assets/Video (6).mp4" download="The Weeknd Circus" class="download-video">
+                        <i class="fa fa-download"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section class="programme contenu-section cache" id="Programmes">
+            <p>Aucun programme disponible! </p>
+        </section>
+    </main>
+        
+<!------------------------------------------------------------------------------------------------------------>
+<!--                               pop_up Deconnexion                                                             -->
+<!------------------------------------------------------------------------------------------------------------>
+
+        <div id="maModale" class="modale">
+            <div class="modale-contenu">                
+                <i class="fas fa-leaf eco-icon"></i>
+                <h2></h2>
+                
+                <p><i class="fas fa-sign-out-alt"></i> Confirmer la déconnexion</p>
+
+                <div class="bouton">
+                    <a href="/DeconnexionNon"><button class="btn-eco" id="btnNon">Non</button></a>                
+                    <a href="/DeconnexionOui"><button class="btn-eco" id="btnOui" on>Oui</button></a>                    
+                </div>
+            </div>
+        </div>
+
+    <script>
+        let graphiti = {
+                transport:0,
+                Logement:0,
+                Alimentation:0,
+                Achat:0
+            };
+        <% if (typeof Utilisateurs!=='undefined' && Utilisateurs.length > 0) { %>
+            graphiti = {
+                transport:<%= Utilisateurs[Utilisateurs.length-1].Transport %>,
+                Logement:<%= Utilisateurs[Utilisateurs.length-1].Logement %>,
+                Alimentation:<%= Utilisateurs[Utilisateurs.length-1].Alimentation %>,
+                Achat:<%= Utilisateurs[Utilisateurs.length-1].Achat %>
+            }
+            
+            const ctx = document.getElementById('monGraphique').getContext('2d');
+
+            const myChart = new Chart(ctx, 
+            {
+                type: 'doughnut', // C'veut dire doughnut !
+                data: 
+                {
+                    labels: ['Transport', 'Logement', 'Publicité', 'Emailing'],
+                    datasets: 
+                    [{
+                        label: 'kg CO2/',
+                        data: 
+                        [
+                            graphiti.transport,
+                            graphiti.Logement,
+                            graphiti.Alimentation,
+                            graphiti.Achat
+                        ],
+                        backgroundColor: 
+                        [
+                            'rgb(203, 224, 8)',
+                            'rgb(3, 85, 3)',
+                            'rgb(12, 150, 12)',
+                            'rgba(95, 255, 95, 0.767)'
+                        ],
+                        hoverOffset: 4 // Petit effet d'agrandissement au survol
+                    }]
+                },
+                options: 
+                {
+                    plugins: 
+                    {
+                        legend: 
+                        {
+                            display: false,
+                            position: 'right', // Options: 'top', 'bottom', 'left', 'right'
+                            align: 'center',  // Options: 'start', 'center', 'end'
+                            labels: 
+                            {
+                                padding: 20,   // Espace entre les labels
+                                usePointStyle: true // Transforme les carrés en cercles
+                            }
+                        }
+                    }
+                }
+            });
+        <% } %>        
+    </script>
+
+    <script src="Utilisateur.js"></script>
+</body>
+</html>
